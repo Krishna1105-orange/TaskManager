@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Task Manager</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" asp-controller="Tasks" asp-action="Index">📝 Task Manager</a>
+        </div>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">Made with ❤️ • SQLite + .NET 9 MVC, Enrollment No. 202303103510380 </div>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

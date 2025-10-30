@@ -1,0 +1,54 @@
+@model IEnumerable<TaskManager.Models.TaskItem>
+@{
+    ViewData["Title"] = "Tasks";
+}
+<div class="page">
+    <h1>My Tasks</h1>
+
+    <div class="toolbar">
+        <form method="get" class="search-form" style="display:inline-block;">
+            <input type="text" name="search" placeholder="Search tasks..." value="@Context.Request.Query["search"]" />
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="filter">
+            <a class="btn" asp-action="Index" asp-route-filter="all">All</a>
+            <a class="btn" asp-action="Index" asp-route-filter="pending">Pending</a>
+            <a class="btn" asp-action="Index" asp-route-filter="done">Done</a>
+        </div>
+
+        <a class="btn add" asp-action="Create">+ Add Task</a>
+    </div>
+
+    <table class="tasks-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Due</th>
+                <th>Created</th>
+                <th>Status</th>
+                <th class="actions">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var t in Model)
+        {
+            <tr class="@(t.IsDone ? "done" : "")">
+                <td>@t.Title<div class="desc">@t.Description</div></td>
+                <td>@(t.DueDate?.ToString("yyyy-MM-dd") ?? "-")</td>
+                <td>@t.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                <td>@(t.IsDone ? "Done" : "Pending")</td>
+                <td class="actions">
+                    <form asp-action="ToggleDone" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@t.Id" />
+                        <button type="submit" class="small">@((t.IsDone) ? "Mark Pending" : "Mark Done")</button>
+                    </form>
+                    <a class="small" asp-action="Edit" asp-route-id="@t.Id">Edit</a>
+                    <a class="small" asp-action="Details" asp-route-id="@t.Id">Details</a>
+                    <a class="small danger" asp-action="Delete" asp-route-id="@t.Id">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

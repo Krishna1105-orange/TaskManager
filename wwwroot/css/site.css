@@ -1,0 +1,37 @@
+body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto; margin:0; background:#f8fafc; color:#111827;}
+.container { max-width:1000px; margin:28px auto; padding:0 16px;}
+.site-header{ background:#0ea5a4; color:white; padding:12px 0; box-shadow:0 2px 6px rgba(0,0,0,0.06);}
+.logo{ color:white; font-weight:700; text-decoration:none; font-size:20px;}
+h1,h2,h3{ color:#0f172a;}
+.toolbar{ display:flex; gap:12px; align-items:center; margin-bottom:16px; flex-wrap:wrap;}
+.search-form input[type="text"]{ padding:8px; border-radius:8px; border:1px solid #d1d5db;}
+.search-form button{ padding:8px 10px; border-radius:8px; border:none; background:#0ea5a4; color:white;}
+.btn{ background:#e6f6f5; padding:8px 12px; border-radius:8px; text-decoration:none; color:#064e4a; border:1px solid transparent;}
+.btn.add{ background:#10b981; color:white; font-weight:600;}
+.btn.alt{ background:transparent; border:1px solid #d1d5db; color:#111827;}
+.small{ padding:6px 8px; font-size:13px; margin-left:6px; border-radius:6px; background:#eef2ff; color:#3730a3; text-decoration:none;}
+.danger, .btn.danger{ background:#fee2e2; color:#991b1b;}
+.tasks-table{ width:100%; border-collapse:collapse; background:white; border-radius:10px; overflow:hidden; box-shadow:0 2px 6px rgba(2,6,23,0.06); }
+.tasks-table th, .tasks-table td{ padding:12px 14px; text-align:left; border-bottom:1px solid #eef2f6;}
+.tasks-table tr.done td{ opacity:0.6; text-decoration:line-through;}
+.form-card{ background:white; padding:18px; border-radius:10px; box-shadow:0 2px 6px rgba(2,6,23,0.04); max-width:700px;}
+.form-row{ margin-bottom:12px; display:flex; flex-direction:column;}
+.form-row input, .form-row textarea{ padding:8px; border-radius:8px; border:1px solid #e6eef6;}
+.form-actions{ margin-top:12px; display:flex; gap:8px;}
+.card{ background:white; padding:12px; border-radius:8px; box-shadow:0 1px 4px rgba(2,6,23,0.04);}
+.field-validation{ color:#b91c1c; font-size:13px;}
+footer.site-footer{ text-align:center; padding:12px 0; color:#374151; margin-top:24px;}
+@media (max-width:640px){
+    .tasks-table th, .tasks-table td{
+        padding:8px;
+        font-size:14px;
+    }
+    .toolbar{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+    .btn, .small{
+        font-size:14px;
+    }
+}
+
